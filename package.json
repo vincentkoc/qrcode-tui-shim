@@ -1,0 +1,70 @@
+{
+  "name": "qrcode-tui",
+  "version": "0.1.0",
+  "description": "Thin compatibility shim that forwards to @vincentkoc/qrcode-tui",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "author": "Vincent Koc",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vincentkoc/qrcode-tui-shim.git"
+  },
+  "homepage": "https://github.com/vincentkoc/qrcode-tui-shim#readme",
+  "bugs": {
+    "url": "https://github.com/vincentkoc/qrcode-tui-shim/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "qrcode-tui": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/vincentkoc"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "verify": "pnpm check && pnpm test",
+    "prepublishOnly": "pnpm verify"
+  },
+  "keywords": [
+    "ascii",
+    "cli",
+    "png",
+    "qr",
+    "qrcode",
+    "svg",
+    "terminal",
+    "tui",
+    "utf8"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vincentkoc/qrcode-tui": "^0.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "typescript": "^5.9.2"
+  }
+}
