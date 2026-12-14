@@ -1,6 +1,6 @@
 {
   "name": "qrcode-tui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Thin compatibility shim that forwards to @vincentkoc/qrcode-tui",
   "type": "module",
   "main": "dist/index.js",
@@ -61,7 +61,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@vincentkoc/qrcode-tui": "^0.2.1"
+    "@vincentkoc/qrcode-tui": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^24.5.2",

@@ -30,3 +30,16 @@ test("cli forwards to the canonical package", async () => {
   assert.equal(result.code, 0, result.stderr);
   assert.match(result.stdout, /<svg/i);
 });
+
+test("cli forwards literal option-like payloads", async () => {
+  const result = await runCli(["--svg", "--", "--help"]);
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /<svg/i);
+});
+
+test("cli preserves canonical validation failures", async () => {
+  const result = await runCli(["payload", "--width", "0"]);
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /width/i);
+  assert.equal(result.stdout, "");
+});
